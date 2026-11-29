@@ -30,23 +30,23 @@
 
         /* 3. LAYOUT */
         .page {
-            max-width: 1400px;                  /* stops the page getting too wide */
+            max-width: 1900px;                  /* stops the page getting too wide */
             margin: 0 auto;                     /* centres the page */
         }
 
         .page-title {
             text-align: center;
-            margin: 30px 0 0;
-            font-size: 48px;
+            margin: 40px 0 0;
+            font-size: 60px;
             color: #cc5500;
         }
 
         /* one row: a picture and a text box side by side */
         .row {
             display: flex;
-            gap: 30px;                          /* space between picture and text box */
-            height: 450px;
-            padding: 30px 40px;
+            gap: 40px;                          /* space between picture and text box */
+            height: 620px;
+            padding: 40px 60px;
         }
 
 
@@ -66,29 +66,34 @@
         .textbox {
             flex: 0 1 50%;                      /* takes the other half of the row */
             box-sizing: border-box;
-            padding: 25px 30px;
+            padding: 35px 40px;
             background-color: #f3e6bd;
             border: 2px solid #cc5500;
             border-radius: 14px;
             overflow-y: auto;                   /* scrolls if the text is too long */
         }
         .textbox h2 {
-            margin: 0 0 18px;
-            font-size: 38px;
+            margin: 0 0 25px;
+            font-size: 48px;
             color: #cc5500;
         }
         .textbox p {
-            margin: 0 0 14px;
-            font-size: 24px;
+            margin: 0 0 22px;
+            font-size: 30px;
             color: #222;
         }
 
 
         /* 6. LAYERS OF THE SUN */
+        .layers {
+            display: flex;
+            flex-direction: column;             /* stacks the title above the layers row */
+            align-items: center;                /* centres them */
+            padding: 40px 60px 80px;
+        }
         .layers-title {
-            text-align: center;
-            margin: 40px 0 0;
-            font-size: 44px;
+            margin: 0 0 30px;
+            font-size: 48px;
             color: #cc5500;
         }
 
@@ -98,7 +103,6 @@
             align-items: center;                /* lines them up in the middle */
             justify-content: center;
             gap: 60px;
-            padding: 30px 60px 60px;
         }
 
         /* the square box that holds all the layer circles */
@@ -135,27 +139,27 @@
 
         /* 7. LAYER INFO BOX */
         .layer-info {
-            width: 460px;
+            width: 560px;
             box-sizing: border-box;
-            padding: 25px 30px;
+            padding: 35px 40px;
             background-color: #f3e6bd;          /* same look as the text boxes */
             border: 2px solid #cc5500;
             border-radius: 14px;
         }
         .layer-info h2 {                        /* layer name */
-            margin: 0 0 10px;
-            font-size: 36px;
+            margin: 0 0 25px;
+            font-size: 48px;
             color: #cc5500;
         }
         .layer-info .info-temp {                /* layer temperature */
-            margin: 0 0 15px;
-            font-size: 26px;
+            margin: 0 0 22px;
+            font-size: 32px;
             font-weight: bold;
             color: #222;
         }
         .layer-info .info-desc {                /* layer description */
             margin: 0;
-            font-size: 24px;
+            font-size: 30px;
             color: #222;
         }
 
@@ -211,28 +215,29 @@
         </div>
     </div>
 
-    <!-- ===== LAYERS: clickable sun on the left, info box on the right ===== -->
-    <h1 class="layers-title">Layers of the Sun</h1>
+    <!-- ===== LAYERS: title, then clickable sun on the left and info box on the right ===== -->
+    <div class="layers">
+        <h2 class="layers-title">Layers of the Sun</h2>
 
-    <div class="layers-row">
+        <div class="layers-row">
 
-        <!-- each circle runs showLayer() with its number when clicked -->
-        <div class="layered-sun">
-            <div class="layer corona" onclick="showLayer(0)"></div>
-            <div class="layer photosphere" onclick="showLayer(1)"></div>
-            <div class="layer convective" onclick="showLayer(2)"></div>
-            <div class="layer radiative" onclick="showLayer(3)"></div>
-            <div class="layer core" onclick="showLayer(4)"></div>
+            <!-- each circle runs showLayer() with its number when clicked -->
+            <div class="layered-sun">
+                <div class="layer corona" onclick="showLayer(0)"></div>
+                <div class="layer photosphere" onclick="showLayer(1)"></div>
+                <div class="layer convective" onclick="showLayer(2)"></div>
+                <div class="layer radiative" onclick="showLayer(3)"></div>
+                <div class="layer core" onclick="showLayer(4)"></div>
+            </div>
+
+            <!-- info box: the script swaps this text for the clicked layer -->
+            <div class="layer-info">
+                <h2 class="info-name">Pick a layer</h2>
+                <p class="info-temp"></p>
+                <p class="info-desc">Each circle is a layer of the sun</p>
+            </div>
+
         </div>
-
-        <!-- info box: the script swaps this text for the clicked layer -->
-        <div class="layer-info">
-
-            <h2 class="info-name">Pick a layer</h2>
-            <p class="info-temp"></p>
-            <p class="info-desc">Each circle is a layer of the sun</p>
-        </div>
-
     </div>
 
     </div>

@@ -200,7 +200,7 @@
             if (age <= 0 || isNaN(age)) {                                    // nothing typed, or not a real age
                 result.textContent = "Please type your age in Earth years.";
             } else {
-                let mercuryAge = Math.round(age * 365.25 / 88 * 10) / 10;    // age in days, divided by 88-day Mercury years, rounded to 1 decimal
+                let mercuryAge = Math.round(age * 365.25 / 88 * 10) / 10;    // age in days, divided by 88 day Mercury years, rounded to 1 decimal
                 result.textContent = "You would be " + mercuryAge + " years old on Mercury!";
             }
         }
