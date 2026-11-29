@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html>
 <head>
@@ -6,32 +5,37 @@
 
     <style>
 
+        /* 1. PAGE */
         body {
             margin: 0;
-            padding-top: 60px;
+            padding-top: 60px;                  /* leaves room for the fixed navbar */
             font-family: sans-serif;
-            background-color: #4f86b3;
+            background-color: #4f86b3;          /* ocean blue background */
         }
 
+
+        /* 2. NAVBAR */
         .navbar {
-            position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+            position: fixed; top: 0; left: 0; width: 100%; height: 60px;   /* pinned to the top */
             background: #39947d; border-bottom: 1px solid #2a2a35;
             display: flex; align-items: center;
-            justify-content: space-between; padding: 0 30px; box-sizing: border-box;
-            z-index: 10;
+            justify-content: space-between; padding: 0 30px; box-sizing: border-box;   /* site name on the left, links on the right */
+            z-index: 10;                        /* stays above everything else */
         }
 
-        .links { display: flex; overflow-x: auto; white-space: nowrap; }
+        .links { display: flex; overflow-x: auto; white-space: nowrap; }   /* scrolls sideways on narrow screens */
 
         .navbar a { color: rgb(248, 245, 245); text-decoration: none; margin-left: 30px; }
 
-        .navbar a:hover { color: #9fffcf; }
+        .navbar a:hover { color: #9fffcf; }     /* links turn mint green on hover */
 
-        .logo { color: white; font-weight: bold; font-size: 20px; }
+        .logo { color: white; font-weight: bold; font-size: 20px; }        /* "The Solar System" site name */
 
+
+        /* 3. LAYOUT */
         .page {
-            max-width: 1900px;
-            margin: 0 auto;
+            max-width: 1900px;                  /* stops the page getting too wide */
+            margin: 0 auto;                     /* centres the page */
         }
 
         .page-title {
@@ -41,32 +45,37 @@
             color: white;
         }
 
+        /* one row: a picture and a text box side by side */
         .row {
             display: flex;
-            gap: 40px;
+            gap: 40px;                          /* space between picture and text box */
             height: 620px;
             padding: 40px 60px;
         }
 
+
+        /* 4. PICTURES */
         .pic {
-            flex: 0 1 50%;
+            flex: 0 1 50%;                      /* takes half the row */
         }
 
         .pic img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: cover;                  /* fills the space, crops the edges instead of stretching */
             border-radius: 14px;
         }
 
+
+        /* 5. TEXT BOXES */
         .textbox {
-            flex: 0 1 50%;
+            flex: 0 1 50%;                      /* takes the other half of the row */
             box-sizing: border-box;
             padding: 35px 40px;
             background-color: #1f4e79;
             border: 2px solid #9fe0ff;
             border-radius: 14px;
-            overflow-y: auto;
+            overflow-y: auto;                   /* scrolls if the text is too long */
         }
 
         .textbox h2 {
@@ -81,12 +90,13 @@
             color: #f2f2f2;
         }
 
-        /* Seasons section */
+
+        /* 6. SEASONS */
 
         .season-box {
-            margin: 0 60px 80px;
+            margin: 0 60px 80px;                /* lines up with the rows above */
             padding: 35px 40px;
-            background-color: #1f4e79;
+            background-color: #1f4e79;          /* same look as the text boxes */
             border: 2px solid #9fe0ff;
             border-radius: 14px;
         }
@@ -98,86 +108,88 @@
             color: #9fe0ff;
         }
 
-        .season-buttons {
+        .season-buttons {                       /* the row of 4 season buttons */
             text-align: center;
             margin-bottom: 20px;
         }
 
         .season-btn {
-            margin: 0 8px;
+            margin: 0 8px;                      /* space between the buttons */
             padding: 14px 34px;
             font-size: 28px;
             background-color: #9fe0ff;
             color: #222;
             border: none;
             border-radius: 10px;
-            cursor: pointer;
+            cursor: pointer;                    /* hand cursor on hover */
         }
 
         .season-btn:hover {
-            background-color: white;
+            background-color: white;            /* button turns white on hover */
         }
 
+        /* the box that holds the orbit, sun and Earth */
         .season-area {
             width: 800px;
             height: 420px;
-            position: relative;
-            margin: 0 auto;
+            position: relative;                 /* everything inside is placed in this box */
+            margin: 0 auto;                     /* centres the box */
         }
 
-        .season-orbit {
+        .season-orbit {                         /* the dashed oval path */
             position: absolute;
             left: 100px;
             top: 80px;
             width: 600px;
-            height: 260px;
-            border: 2px dashed rgba(255, 255, 255, 0.5);
+            height: 260px;                      /* wider than tall, so it's an oval */
+            border: 2px dashed rgba(255, 255, 255, 0.5);   /* see-through dashed line */
             border-radius: 50%;
         }
 
         .season-sun {
             position: absolute;
-            left: 350px;
+            left: 350px;                        /* middle of the oval */
             top: 160px;
             width: 100px;
             height: 100px;
             background-color: gold;
             border-radius: 50%;
-            box-shadow: 0 0 30px orange;
+            box-shadow: 0 0 30px orange;        /* glow effect: a blurry shadow on all sides */
         }
 
         .season-earth {
             position: absolute;
-            left: 65px;
+            left: 65px;                         /* starts on the left (summer) */
             top: 175px;
             width: 70px;
             height: 70px;
             background-color: #4da3ff;
             border: 2px solid white;
-            box-sizing: border-box;
+            box-sizing: border-box;             /* keeps the border inside the 70px */
             border-radius: 50%;
-            transition: left 1s, top 1s;
+            transition: left 1s, top 1s;        /* slides to the new spot over 1 second */
         }
 
-        .season-earth.spring { left: 365px; top: 45px; }
-        .season-earth.summer { left: 65px; top: 175px; }
-        .season-earth.fall { left: 365px; top: 305px; }
-        .season-earth.winter { left: 665px; top: 175px; }
+        /* where Earth sits for each season (the script swaps these classes) */
+        .season-earth.spring { left: 365px; top: 45px; }    /* top of the oval */
+        .season-earth.summer { left: 65px; top: 175px; }    /* left side */
+        .season-earth.fall { left: 365px; top: 305px; }     /* bottom of the oval */
+        .season-earth.winter { left: 665px; top: 175px; }   /* right side */
 
-        .axis {
+        .axis {                                 /* the white line through Earth */
             position: absolute;
-            left: 33px;
-            top: -20px;
+            left: 33px;                         /* middle of Earth */
+            top: -20px;                         /* sticks out above and below */
             width: 4px;
             height: 110px;
             background-color: white;
-            transform: rotate(23.5deg);
+            transform: rotate(23.5deg);         /* Earth's real tilt; always leans the same way */
         }
 
-        .axis span {
+        .axis span {                            /* the "N" for North Pole */
             position: absolute;
             left: -3px;
-            top: -26px;
+            top: -26px;                         /* just above the top of the axis */
             font-size: 20px;
             font-weight: bold;
             color: white;
@@ -185,7 +197,7 @@
 
         .season-message {
             margin: 10px 0 0;
-            min-height: 90px;
+            min-height: 90px;                   /* keeps the box the same height so the page doesn't jump */
             font-size: 30px;
             text-align: center;
             color: #f2f2f2;
@@ -196,6 +208,7 @@
 
 <body>
 
+    <!-- ===== NAVBAR: site name plus planet links ===== -->
     <nav class="navbar">
         <a class="logo" href="Solar.html" style="margin-left: 0;">The Solar System</a>
 
@@ -217,6 +230,7 @@
 
         <h1 class="page-title">Earth</h1>
 
+        <!-- ===== ROW 1: picture on the left, facts box on the right ===== -->
         <div class="row">
             <div class="pic">
                 <img src="images/earth.jpg" alt="Earth">
@@ -233,6 +247,7 @@
             </div>
         </div>
 
+        <!-- ===== ROW 2: text box on the left, picture on the right ===== -->
         <div class="row">
             <div class="textbox">
                 <h2>The Blue Planet</h2>
@@ -244,12 +259,13 @@
             </div>
         </div>
 
-        <!-- Interactive Seasons -->
+        <!-- ===== SEASONS: click a season to move Earth around the Sun ===== -->
 
         <div class="season-box">
 
             <h2>The Seasons</h2>
 
+            <!-- each button runs showSeason() with its season name -->
             <div class="season-buttons">
                 <button class="season-btn" onclick="showSeason('spring')">Spring</button>
                 <button class="season-btn" onclick="showSeason('summer')">Summer</button>
@@ -263,14 +279,15 @@
 
                 <div class="season-sun"></div>
 
-                <div class="season-earth summer">
-                    <div class="axis">
+                <div class="season-earth summer">   <!-- starts in summer -->
+                    <div class="axis">              <!-- tilted line through Earth -->
                         <span>N</span>
                     </div>
                 </div>
 
             </div>
 
+            <!-- the script swaps this text for the clicked season -->
             <p class="season-message">
                 Seasons happen because Earth is tilted, not because it is closer to or farther from the Sun. Click a season to see.
             </p>
@@ -279,21 +296,25 @@
 
     </div>
 
+    <!--SCRIPT: season buttons-->
     <script>
 
+        // runs when a season button is clicked; season is "spring", "summer", "fall" or "winter"
         function showSeason(season) {
 
             let earth = document.querySelector(".season-earth");
 
+            // take off the old season so only one is left
             earth.classList.remove("spring");
             earth.classList.remove("summer");
             earth.classList.remove("fall");
             earth.classList.remove("winter");
 
-            earth.classList.add(season);
+            earth.classList.add(season);   // adds the new season, which moves Earth (the CSS transition makes it slide)
 
-            let message = "";
+            let message = "";              // the text for the new season
 
+            // pick the message that matches the season
             if (season == "spring") {
 
                 message = "In March, neither pole tilts toward the Sun, so day and night are about equal everywhere. Spring starts in the north.";
@@ -312,7 +333,7 @@
 
             }
 
-            document.querySelector(".season-message").textContent = message;
+            document.querySelector(".season-message").textContent = message;   // shows the new message
 
         }
 

@@ -5,28 +5,33 @@
 
     <style>
 
+        /* 1. PAGE */
         body {
             margin: 0;
-            padding-top: 60px;
+            padding-top: 60px;                  /* leaves room for the fixed navbar */
             font-family: sans-serif;
-            background-color: #8a8078;
+            background-color: #8a8078;          /* greyish-brown background */
         }
 
+
+        /* 2. NAVBAR */
         .navbar {
-            position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+            position: fixed; top: 0; left: 0; width: 100%; height: 60px;   /* pinned to the top */
             background: #4a423d; border-bottom: 1px solid #2a2a35;
             display: flex; align-items: center;
-            justify-content: space-between; padding: 0 30px; box-sizing: border-box;
-            z-index: 10;
+            justify-content: space-between; padding: 0 30px; box-sizing: border-box;   /* site name on the left, links on the right */
+            z-index: 10;                        /* stays above everything else */
         }
-        .links { display: flex; overflow-x: auto; white-space: nowrap; }
+        .links { display: flex; overflow-x: auto; white-space: nowrap; }   /* scrolls sideways on narrow screens */
         .navbar a { color: rgb(248, 245, 245); text-decoration: none; margin-left: 30px; }
-        .navbar a:hover { color: #e0c9a6; }
-        .logo { color: white; font-weight: bold; font-size: 20px; }
+        .navbar a:hover { color: #e0c9a6; }     /* links turn beige on hover */
+        .logo { color: white; font-weight: bold; font-size: 20px; }        /* "The Solar System" site name */
 
+
+        /* 3. LAYOUT */
         .page {
-            max-width: 1900px;
-            margin: 0 auto;
+            max-width: 1900px;                  /* stops the page getting too wide */
+            margin: 0 auto;                     /* centres the page */
         }
 
         .page-title {
@@ -36,31 +41,36 @@
             color: white;
         }
 
+        /* one row: a picture and a text box side by side */
         .row {
             display: flex;
-            gap: 40px;
+            gap: 40px;                          /* space between picture and text box */
             height: 620px;
             padding: 40px 60px;
         }
 
+
+        /* 4. PICTURES */
         .pic {
-            flex: 0 1 50%;
+            flex: 0 1 50%;                      /* takes half the row */
         }
         .pic img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: cover;                  /* fills the space, crops the edges instead of stretching */
             border-radius: 14px;
         }
 
+
+        /* 5. TEXT BOXES */
         .textbox {
-            flex: 0 1 50%;
+            flex: 0 1 50%;                      /* takes the other half of the row */
             box-sizing: border-box;
             padding: 35px 40px;
             background-color: #4a423d;
             border: 2px solid #e0c9a6;
             border-radius: 14px;
-            overflow-y: auto;
+            overflow-y: auto;                   /* scrolls if the text is too long */
         }
         .textbox h2 {
             margin: 0 0 25px;
@@ -73,11 +83,13 @@
             color: #f2f2f2;
         }
 
+
+        /* 6. AGE CALCULATOR */
         .age-bar {
-            margin: 0 60px 80px;
+            margin: 0 60px 80px;                /* lines up with the rows above */
             padding: 35px 40px;
-            text-align: center;
-            background-color: #4a423d;
+            text-align: center;                 /* centres everything inside */
+            background-color: #4a423d;          /* same look as the text boxes */
             border: 2px solid #e0c9a6;
             border-radius: 14px;
         }
@@ -86,7 +98,7 @@
             font-size: 42px;
             color: #e0c9a6;
         }
-        .age-input {
+        .age-input {                            /* box where you type your age */
             width: 160px;
             padding: 12px;
             font-size: 28px;
@@ -94,20 +106,20 @@
             border: 2px solid #e0c9a6;
             border-radius: 10px;
         }
-        .age-btn {
-            margin-left: 15px;
+        .age-btn {                              /* "Find Out" button */
+            margin-left: 15px;                  /* space between the box and the button */
             padding: 14px 40px;
             font-size: 28px;
             background-color: #e0c9a6;
             color: #222;
             border: none;
             border-radius: 10px;
-            cursor: pointer;
+            cursor: pointer;                    /* hand cursor on hover */
         }
         .age-btn:hover {
-            background-color: white;
+            background-color: white;            /* button turns white on hover */
         }
-        .age-result {
+        .age-result {                           /* the answer shows here */
             margin: 25px 0 0;
             font-size: 34px;
             color: #f2f2f2;
@@ -118,6 +130,7 @@
 
 <body>
 
+    <!-- ===== NAVBAR: site name plus planet links ===== -->
     <nav class="navbar">
         <a class="logo" href="Solar.html" style="margin-left: 0;">The Solar System</a>
         <div class="links">
@@ -138,6 +151,7 @@
 
     <h1 class="page-title">Mercury</h1>
 
+    <!-- ===== ROW 1: picture on the left, facts box on the right ===== -->
     <div class="row">
         <div class="pic">
             <img src="images/mercury.jpg" alt="Mercury">
@@ -153,6 +167,7 @@
         </div>
     </div>
 
+    <!-- ===== ROW 2: text box on the left, picture on the right ===== -->
     <div class="row">
         <div class="textbox">
             <h2>Hot Days, Freezing Nights</h2>
@@ -163,26 +178,29 @@
         </div>
     </div>
 
+    <!-- ===== AGE CALCULATOR: type your age, click the button, see your Mercury age ===== -->
     <div class="age-bar">
         <h2>How old would you be if you lived on Mercury?</h2>
         <input class="age-input" type="number" placeholder="Your age">
-        <button class="age-btn" onclick="findAge()">Find Out</button>
-        <p class="age-result"></p>
+        <button class="age-btn" onclick="findAge()">Find Out</button>   <!-- runs findAge() in the script below -->
+        <p class="age-result"></p>                                      <!-- empty until the button is clicked -->
     </div>
 
     </div>
 
+    <!--SCRIPT: Mercury age calculator-->
     <script>
 
+        // runs when the "Find Out" button is clicked
         function findAge() {
 
-            let age = Number(document.querySelector(".age-input").value);
-            let result = document.querySelector(".age-result");
+            let age = Number(document.querySelector(".age-input").value);   // the age typed in, turned into a number
+            let result = document.querySelector(".age-result");             // where the answer goes
 
-            if (age <= 0 || isNaN(age)) {
+            if (age <= 0 || isNaN(age)) {                                    // nothing typed, or not a real age
                 result.textContent = "Please type your age in Earth years.";
             } else {
-                let mercuryAge = Math.round(age * 365.25 / 88 * 10) / 10;
+                let mercuryAge = Math.round(age * 365.25 / 88 * 10) / 10;    // age in days, divided by 88-day Mercury years, rounded to 1 decimal
                 result.textContent = "You would be " + mercuryAge + " years old on Mercury!";
             }
         }

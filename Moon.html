@@ -5,28 +5,33 @@
 
     <style>
 
+        /* 1. PAGE */
         body {
             margin: 0;
-            padding-top: 60px;
+            padding-top: 60px;                  /* leaves room for the fixed navbar */
             font-family: sans-serif;
-            background-color: #858383;
+            background-color: #858383;          /* grey background */
         }
 
+
+        /* 2. NAVBAR */
         .navbar {
-            position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+            position: fixed; top: 0; left: 0; width: 100%; height: 60px;   /* pinned to the top */
             background: #47474b; border-bottom: 1px solid #2a2a35;
             display: flex; align-items: center;
-            justify-content: space-between; padding: 0 30px; box-sizing: border-box;
-            z-index: 10;
+            justify-content: space-between; padding: 0 30px; box-sizing: border-box;   /* site name on the left, links on the right */
+            z-index: 10;                        /* stays above everything else */
         }
-        .links { display: flex; overflow-x: auto; white-space: nowrap; }
+        .links { display: flex; overflow-x: auto; white-space: nowrap; }   /* scrolls sideways on narrow screens */
         .navbar a { color: rgb(248, 245, 245); text-decoration: none; margin-left: 30px; }
-        .navbar a:hover { color: #bad5da; }
-        .logo { color: white; font-weight: bold; font-size: 20px; }
+        .navbar a:hover { color: #bad5da; }     /* links turn light blue on hover */
+        .logo { color: white; font-weight: bold; font-size: 20px; }        /* "The Solar System" site name */
 
+
+        /* 3. LAYOUT */
         .page {
-            max-width: 1900px;
-            margin: 0 auto;
+            max-width: 1900px;                  /* stops the page getting too wide */
+            margin: 0 auto;                     /* centres the page */
         }
 
         .page-title {
@@ -36,31 +41,36 @@
             color: white;
         }
 
+        /* one row: a picture and a text box side by side */
         .row {
             display: flex;
-            gap: 40px;
+            gap: 40px;                          /* space between picture and text box */
             height: 620px;
             padding: 40px 60px;
         }
 
+
+        /* 4. PICTURES */
         .pic {
-            flex: 0 1 50%;
+            flex: 0 1 50%;                      /* takes half the row */
         }
         .pic img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: cover;                  /* fills the space, crops the edges instead of stretching */
             border-radius: 14px;
         }
 
+
+        /* 5. TEXT BOXES */
         .textbox {
-            flex: 0 1 50%;
+            flex: 0 1 50%;                      /* takes the other half of the row */
             box-sizing: border-box;
             padding: 35px 40px;
             background-color: #47474b;
             border: 2px solid #bad5da;
             border-radius: 14px;
-            overflow-y: auto;
+            overflow-y: auto;                   /* scrolls if the text is too long */
         }
         .textbox h2 {
             margin: 0 0 25px;
@@ -73,10 +83,12 @@
             color: #f2f2f2;
         }
 
+
+        /* 6. MOON PHASES */
         .phases {
             display: flex;
-            flex-direction: column;
-            align-items: center;
+            flex-direction: column;             /* stacks title, picture, name and button top to bottom */
+            align-items: center;                /* centres them */
             padding: 40px 60px 80px;
         }
         .phases-title {
@@ -87,11 +99,11 @@
         .phase-img {
             width: 450px;
             height: 450px;
-            object-fit: contain;
-            background-color: black;
+            object-fit: contain;                /* shows the whole moon without cropping */
+            background-color: black;            /* fills any empty space around the picture */
             border-radius: 14px;
         }
-        .phase-name {
+        .phase-name {                           /* name of the current phase */
             margin: 25px 0 25px;
             font-size: 44px;
             font-weight: bold;
@@ -104,10 +116,10 @@
             color: #222;
             border: none;
             border-radius: 12px;
-            cursor: pointer;
+            cursor: pointer;                    /* hand cursor on hover */
         }
         .next-btn:hover {
-            background-color: white;
+            background-color: white;            /* button turns white on hover */
         }
 
     </style>
@@ -115,6 +127,7 @@
 
 <body>
 
+    <!-- ===== NAVBAR: site name plus planet links ===== -->
     <nav class="navbar">
         <a class="logo" href="Solar.html" style="margin-left: 0;">The Solar System</a>
         <div class="links">
@@ -135,6 +148,7 @@
 
     <h1 class="page-title">The Moon</h1>
 
+    <!-- ===== ROW 1: picture on the left, facts box on the right ===== -->
     <div class="row">
         <div class="pic">
             <img src="images/moon1.jpg" alt="The Moon">
@@ -150,6 +164,7 @@
         </div>
     </div>
 
+    <!-- ===== ROW 2: text box on the left, picture on the right ===== -->
     <div class="row">
         <div class="textbox">
             <h2>The Red Moon</h2>
@@ -162,29 +177,33 @@
         </div>
     </div>
 
+    <!-- ===== PHASES: moon picture, phase name and Next Day button ===== -->
     <div class="phases">
         <h2 class="phases-title">Phases of the Moon</h2>
-        <img class="phase-img" src="images/newmoon.jpg" alt="New Moon">
+        <img class="phase-img" src="images/newmoon.jpg" alt="New Moon">    <!-- starts on New Moon -->
         <p class="phase-name">New Moon</p>
-        <button class="next-btn" onclick="nextDay()">Next Day</button>
+        <button class="next-btn" onclick="nextDay()">Next Day</button>      <!-- runs nextDay() in the script below -->
     </div>
 
     </div>
 
+    <!--SCRIPT: Next Day button for the moon phases-->
     <script>
 
-        let phase = 0;
+        let phase = 0;   // which phase is showing (0 = New Moon ... 7 = Waning Crescent)
 
+        // runs every time the button is clicked
         function nextDay() {
 
-            phase = phase + 1;
+            phase = phase + 1;      // move on to the next phase
             if (phase > 7) {
-                phase = 0;
+                phase = 0;          // after the last phase, go back to New Moon
             }
 
-            let image = "";
-            let name = "";
+            let image = "";         // picture for the new phase
+            let name = "";          // name for the new phase
 
+            // pick the picture and name that match the phase number
             if (phase == 0) {
                 image = "images/newmoon.jpg";
                 name = "New Moon";
@@ -211,9 +230,9 @@
                 name = "Waning Crescent";
             }
 
-            document.querySelector(".phase-img").src = image;
-            document.querySelector(".phase-img").alt = name;
-            document.querySelector(".phase-name").textContent = name;
+            document.querySelector(".phase-img").src = image;          // swaps the picture
+            document.querySelector(".phase-img").alt = name;           // updates the picture's description
+            document.querySelector(".phase-name").textContent = name;  // shows the new name
         }
 
     </script>

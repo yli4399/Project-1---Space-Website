@@ -2,65 +2,75 @@
 <html>
 <head>
     <title>The Sun</title>
- 
+
     <style>
- 
+
+        /* 1. PAGE */
         body {
             margin: 0;
-            padding-top: 60px;
+            padding-top: 60px;                  /* leaves room for the fixed navbar */
             font-family: sans-serif;
-            background-color: #e6d3a1;
+            background-color: #e6d3a1;          /* light sandy background */
         }
- 
+
+
+        /* 2. NAVBAR */
         .navbar {
-            position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+            position: fixed; top: 0; left: 0; width: 100%; height: 60px;   /* pinned to the top */
             background: #e8c34e; border-bottom: 1px solid black;
             display: flex; align-items: center;
-            justify-content: space-between; padding: 0 30px; box-sizing: border-box;
-            z-index: 10;
+            justify-content: space-between; padding: 0 30px; box-sizing: border-box;   /* site name on the left, links on the right */
+            z-index: 10;                        /* stays above everything else */
         }
-        .links { display: flex; overflow-x: auto; white-space: nowrap; }
+        .links { display: flex; overflow-x: auto; white-space: nowrap; }   /* scrolls sideways on narrow screens */
         .navbar a { color: black; text-decoration: none; margin-left: 30px; }
-        .navbar a:hover { color: #cc5500; }
-        .logo { color: black; font-weight: bold; font-size: 20px; }
- 
+        .navbar a:hover { color: #cc5500; }     /* links turn orange on hover */
+        .logo { color: black; font-weight: bold; font-size: 20px; }        /* "The Solar System" site name */
+
+
+        /* 3. LAYOUT */
         .page {
-            max-width: 1400px;
-            margin: 0 auto;
+            max-width: 1400px;                  /* stops the page getting too wide */
+            margin: 0 auto;                     /* centres the page */
         }
- 
+
         .page-title {
             text-align: center;
             margin: 30px 0 0;
             font-size: 48px;
             color: #cc5500;
         }
- 
+
+        /* one row: a picture and a text box side by side */
         .row {
             display: flex;
-            gap: 30px;
+            gap: 30px;                          /* space between picture and text box */
             height: 450px;
             padding: 30px 40px;
         }
- 
+
+
+        /* 4. PICTURES */
         .pic {
-            flex: 0 1 50%;
+            flex: 0 1 50%;                      /* takes half the row */
         }
         .pic img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: cover;                  /* fills the space, crops the edges instead of stretching */
             border-radius: 14px;
         }
- 
+
+
+        /* 5. TEXT BOXES */
         .textbox {
-            flex: 0 1 50%;
+            flex: 0 1 50%;                      /* takes the other half of the row */
             box-sizing: border-box;
             padding: 25px 30px;
             background-color: #f3e6bd;
             border: 2px solid #cc5500;
             border-radius: 14px;
-            overflow-y: auto;
+            overflow-y: auto;                   /* scrolls if the text is too long */
         }
         .textbox h2 {
             margin: 0 0 18px;
@@ -72,79 +82,89 @@
             font-size: 24px;
             color: #222;
         }
- 
+
+
+        /* 6. LAYERS OF THE SUN */
         .layers-title {
             text-align: center;
             margin: 40px 0 0;
             font-size: 44px;
             color: #cc5500;
         }
- 
+
+        /* the row with the layered sun on the left and the info box on the right */
         .layers-row {
             display: flex;
-            align-items: center;
+            align-items: center;                /* lines them up in the middle */
             justify-content: center;
             gap: 60px;
             padding: 30px 60px 60px;
         }
- 
+
+        /* the square box that holds all the layer circles */
         .layered-sun {
             width: 560px;
             height: 560px;
-            position: relative;
-            flex: none;
+            position: relative;                 /* the layers are placed inside this box */
+            flex: none;                         /* never shrinks */
         }
- 
+
+        /* one layer circle */
         .layer {
-            position: absolute;
-            border-radius: 50%;
-            border: 2px solid rgba(0, 0, 0, 0.2);
-            cursor: pointer;
+            position: absolute;                 /* stacked on top of each other */
+            border-radius: 50%;                 /* makes it a circle */
+            border: 2px solid rgba(0, 0, 0, 0.2);   /* faint outline */
+            cursor: pointer;                    /* hand cursor, shows it can be clicked */
         }
         .layer:hover {
-            filter: brightness(1.2);
+            filter: brightness(1.2);            /* lights up when hovered */
         }
- 
+
+        /* the clicked layer: the script adds this class */
         .selected {
-            outline: 4px solid #cc5500;
+            outline: 4px solid #cc5500;         /* orange ring around the chosen layer */
         }
- 
-        .corona      { width: 540px; height: 540px; top: 10px;  left: 10px;  background-color: #fff0b8; }
+
+        /* each layer's size, position and colour (smaller ones sit on top, top/left = (560 - width) / 2 to centre it) */
+        .corona      { width: 540px; height: 540px; top: 10px;  left: 10px;  background-color: #fff0b8; }   /* outermost, palest */
         .photosphere { width: 440px; height: 440px; top: 60px;  left: 60px;  background-color: #ffd84a; }
         .convective  { width: 360px; height: 360px; top: 100px; left: 100px; background-color: #ffb02e; }
         .radiative   { width: 240px; height: 240px; top: 160px; left: 160px; background-color: #ff7a1a; }
-        .core        { width: 110px; height: 110px; top: 225px; left: 225px; background-color: #e03a10; }
- 
+        .core        { width: 110px; height: 110px; top: 225px; left: 225px; background-color: #e03a10; }   /* innermost, darkest */
+
+
+        /* 7. LAYER INFO BOX */
         .layer-info {
             width: 460px;
             box-sizing: border-box;
             padding: 25px 30px;
-            background-color: #f3e6bd;
+            background-color: #f3e6bd;          /* same look as the text boxes */
             border: 2px solid #cc5500;
             border-radius: 14px;
         }
-        .layer-info h2 {
+        .layer-info h2 {                        /* layer name */
             margin: 0 0 10px;
             font-size: 36px;
             color: #cc5500;
         }
-        .layer-info .info-temp {
+        .layer-info .info-temp {                /* layer temperature */
             margin: 0 0 15px;
             font-size: 26px;
             font-weight: bold;
             color: #222;
         }
-        .layer-info .info-desc {
+        .layer-info .info-desc {                /* layer description */
             margin: 0;
             font-size: 24px;
             color: #222;
         }
- 
+
     </style>
 </head>
- 
+
 <body>
- 
+
+    <!-- ===== NAVBAR: site name plus planet links ===== -->
     <nav class="navbar">
         <a class="logo" href="Solar.html" style="margin-left: 0;">The Solar System</a>
         <div class="links">
@@ -160,11 +180,12 @@
             <a href="neptune.html">Neptune</a>
         </div>
     </nav>
- 
+
     <div class="page">
- 
+
     <h1 class="page-title">The Sun</h1>
- 
+
+    <!-- ===== ROW 1: picture on the left, facts box on the right ===== -->
     <div class="row">
         <div class="pic">
             <img src="images/sun1.jpg" alt="The Sun">
@@ -178,7 +199,8 @@
             <p>-The Sun has a diameter of 865,000 miles</p>
         </div>
     </div>
- 
+
+    <!-- ===== ROW 2: text box on the left, picture on the right ===== -->
     <div class="row">
         <div class="textbox">
             <h2>How the Sun Shines</h2>
@@ -188,11 +210,13 @@
             <img src="images/sun2.jpg" alt="The Sun's surface">
         </div>
     </div>
- 
+
+    <!-- ===== LAYERS: clickable sun on the left, info box on the right ===== -->
     <h1 class="layers-title">Layers of the Sun</h1>
- 
+
     <div class="layers-row">
- 
+
+        <!-- each circle runs showLayer() with its number when clicked -->
         <div class="layered-sun">
             <div class="layer corona" onclick="showLayer(0)"></div>
             <div class="layer photosphere" onclick="showLayer(1)"></div>
@@ -200,20 +224,23 @@
             <div class="layer radiative" onclick="showLayer(3)"></div>
             <div class="layer core" onclick="showLayer(4)"></div>
         </div>
- 
+
+        <!-- info box: the script swaps this text for the clicked layer -->
         <div class="layer-info">
- 
+
             <h2 class="info-name">Pick a layer</h2>
             <p class="info-temp"></p>
             <p class="info-desc">Each circle is a layer of the sun</p>
         </div>
- 
+
     </div>
- 
+
     </div>
- 
+
+    <!--SCRIPT: shows info for the clicked layer-->
     <script>
- 
+
+        // layer names, in the same order as the circles (0 = corona ... 4 = core)
         let names = [
             "The Corona",
             "The Photosphere",
@@ -221,7 +248,8 @@
             "The Radiative Zone",
             "The Core"
         ];
- 
+
+        // temperature of each layer, same order
         let temps = [
             "Over 1,000,000 °C",
             "About 5,500 °C",
@@ -229,7 +257,8 @@
             "About 2,000,000 to 7,000,000 °C",
             "About 15,000,000 °C"
         ];
- 
+
+        // description of each layer, same order
         let descriptions = [
             "The Sun's outer atmosphere. It is much hotter than the surface, and we can see it as a glowing halo during a total solar eclipse.",
             "The visible surface of the Sun. Almost all of the sunlight we see comes from this thin layer.",
@@ -237,22 +266,23 @@
             "Energy moves outward as light. It bounces around so much that it can take tens of thousands of years to get through this layer.",
             "The center of the Sun. Hydrogen is fused into helium here, which makes all of the Sun's energy."
         ];
- 
+
+        // runs when a layer is clicked; i is the layer's number
         function showLayer(i) {
- 
-            let layers = document.querySelectorAll(".layer");
- 
+
+            let layers = document.querySelectorAll(".layer");   // all 5 circles
+
             for (let j = 0; j < layers.length; j++) {
-                layers[j].classList.remove("selected");
+                layers[j].classList.remove("selected");          // removes the ring from every layer
             }
-            layers[i].classList.add("selected");
- 
-            document.querySelector(".info-name").textContent = names[i];
-            document.querySelector(".info-temp").textContent = temps[i];
-            document.querySelector(".info-desc").textContent = descriptions[i];
+            layers[i].classList.add("selected");                 // adds the ring to the clicked one
+
+            document.querySelector(".info-name").textContent = names[i];          // shows the name
+            document.querySelector(".info-temp").textContent = temps[i];          // shows the temperature
+            document.querySelector(".info-desc").textContent = descriptions[i];   // shows the description
         }
- 
+
     </script>
- 
+
 </body>
 </html>

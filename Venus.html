@@ -5,28 +5,33 @@
 
     <style>
 
+        /* 1. PAGE */
         body {
             margin: 0;
-            padding-top: 60px;
+            padding-top: 60px;                  /* leaves room for the fixed navbar */
             font-family: sans-serif;
-            background-color: #a6783a;
+            background-color: #a6783a;          /* golden-brown background */
         }
 
+
+        /* 2. NAVBAR */
         .navbar {
-            position: fixed; top: 0; left: 0; width: 100%; height: 60px;
+            position: fixed; top: 0; left: 0; width: 100%; height: 60px;   /* pinned to the top */
             background: #6b4318; border-bottom: 1px solid #2a2a35;
             display: flex; align-items: center;
-            justify-content: space-between; padding: 0 30px; box-sizing: border-box;
-            z-index: 10;
+            justify-content: space-between; padding: 0 30px; box-sizing: border-box;   /* site name on the left, links on the right */
+            z-index: 10;                        /* stays above everything else */
         }
-        .links { display: flex; overflow-x: auto; white-space: nowrap; }
+        .links { display: flex; overflow-x: auto; white-space: nowrap; }   /* scrolls sideways on narrow screens */
         .navbar a { color: rgb(248, 245, 245); text-decoration: none; margin-left: 30px; }
-        .navbar a:hover { color: #ffd37a; }
-        .logo { color: white; font-weight: bold; font-size: 20px; }
+        .navbar a:hover { color: #ffd37a; }     /* links turn yellow on hover */
+        .logo { color: white; font-weight: bold; font-size: 20px; }        /* "The Solar System" site name */
 
+
+        /* 3. LAYOUT */
         .page {
-            max-width: 1900px;
-            margin: 0 auto;
+            max-width: 1900px;                  /* stops the page getting too wide */
+            margin: 0 auto;                     /* centres the page */
         }
 
         .page-title {
@@ -36,31 +41,36 @@
             color: white;
         }
 
+        /* one row: a picture and a text box side by side */
         .row {
             display: flex;
-            gap: 40px;
+            gap: 40px;                          /* space between picture and text box */
             height: 620px;
             padding: 40px 60px;
         }
 
+
+        /* 4. PICTURES */
         .pic {
-            flex: 0 1 50%;
+            flex: 0 1 50%;                      /* takes half the row */
         }
         .pic img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: cover;                  /* fills the space, crops the edges instead of stretching */
             border-radius: 14px;
         }
 
+
+        /* 5. TEXT BOXES */
         .textbox {
-            flex: 0 1 50%;
+            flex: 0 1 50%;                      /* takes the other half of the row */
             box-sizing: border-box;
             padding: 35px 40px;
             background-color: #6b4318;
             border: 2px solid #ffd37a;
             border-radius: 14px;
-            overflow-y: auto;
+            overflow-y: auto;                   /* scrolls if the text is too long */
         }
         .textbox h2 {
             margin: 0 0 25px;
@@ -73,10 +83,12 @@
             color: #f2f2f2;
         }
 
+
+        /* 6. EARTH VS VENUS SLIDER */
         .slider-box {
-            margin: 0 60px 80px;
+            margin: 0 60px 80px;                /* lines up with the rows above */
             padding: 35px 40px;
-            background-color: #6b4318;
+            background-color: #6b4318;          /* same look as the text boxes */
             border: 2px solid #ffd37a;
             border-radius: 14px;
         }
@@ -86,34 +98,35 @@
             text-align: center;
             color: #ffd37a;
         }
-        .slider-row {
+        .slider-row {                           /* globe on the left, slider on the right */
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 80px;
         }
 
+        /* the globe: two circles stacked on top of each other */
         .globe {
             width: 320px;
             height: 320px;
-            position: relative;
-            flex: none;
+            position: relative;                 /* the two circles are placed inside this box */
+            flex: none;                         /* never shrinks */
         }
         .globe-color, .globe-clouds {
-            position: absolute;
+            position: absolute;                 /* both circles sit in the same spot */
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            border-radius: 50%;
+            border-radius: 50%;                 /* makes them circles */
         }
-        .globe-color {
-            background-color: rgb(77, 163, 255);
-            box-shadow: 0 0 40px rgba(255, 211, 122, 0.5);
+        .globe-color {                          /* bottom circle: the planet's colour */
+            background-color: rgb(77, 163, 255);   /* starts Earth blue */
+            box-shadow: 0 0 40px rgba(255, 211, 122, 0.5);   /* soft yellow glow */
         }
-        .globe-clouds {
-            background-color: #fff2c4;
-            opacity: 0;
+        .globe-clouds {                         /* top circle: Venus's clouds */
+            background-color: #fff2c4;          /* pale yellow */
+            opacity: 0;                         /* invisible at the start, fades in as you slide */
         }
 
         .slider-controls {
@@ -122,9 +135,9 @@
         .slider {
             width: 100%;
             height: 30px;
-            cursor: pointer;
+            cursor: pointer;                    /* hand cursor on hover */
         }
-        .slider-temp {
+        .slider-temp {                          /* the big temperature number */
             margin: 25px 0 10px;
             font-size: 80px;
             font-weight: bold;
@@ -135,6 +148,7 @@
 
 <body>
 
+    <!-- ===== NAVBAR: site name plus planet links ===== -->
     <nav class="navbar">
         <a class="logo" href="Solar.html" style="margin-left: 0;">The Solar System</a>
         <div class="links">
@@ -155,6 +169,7 @@
 
     <h1 class="page-title">Venus</h1>
 
+    <!-- ===== ROW 1: picture on the left, facts box on the right ===== -->
     <div class="row">
         <div class="pic">
             <img src="images/venus1.jpg" alt="Venus">
@@ -170,6 +185,7 @@
         </div>
     </div>
 
+    <!-- ===== ROW 2: text box on the left, picture on the right ===== -->
     <div class="row">
         <div class="textbox">
             <h2>The Hottest Planet</h2>
@@ -180,20 +196,22 @@
         </div>
     </div>
 
+    <!-- ===== SLIDER: drag to turn Earth into Venus ===== -->
     <div class="slider-box">
         <h2>Earth vs Venus</h2>
 
         <div class="slider-row">
 
+            <!-- globe: colour circle with the cloud circle on top -->
             <div class="globe">
                 <div class="globe-color"></div>
                 <div class="globe-clouds"></div>
             </div>
 
             <div class="slider-controls">
-                <input class="slider" type="range" min="0" max="100" value="0" oninput="updateSlider()">
+                <input class="slider" type="range" min="0" max="100" value="0" oninput="updateSlider()">   <!-- 0 = Earth, 100 = Venus; runs updateSlider() while dragging -->
 
-                <p class="slider-temp">59°F</p>
+                <p class="slider-temp">59°F</p>   <!-- starts at Earth's average temperature -->
             </div>
 
         </div>
@@ -201,21 +219,24 @@
 
     </div>
 
+    <!--SCRIPT: Earth vs Venus slider-->
     <script>
 
+        // runs every time the slider moves
         function updateSlider() {
 
-            let amount = Number(document.querySelector(".slider").value);
+            let amount = Number(document.querySelector(".slider").value);   // slider position, 0 to 100
 
-            let temp = Math.round(59 + (867 - 59) * amount / 100);
+            let temp = Math.round(59 + (867 - 59) * amount / 100);          // goes from 59°F (Earth) to 867°F (Venus)
 
+            // colour goes from Earth blue (77, 163, 255) to Venus orange (224, 80, 20)
             let red = Math.round(77 + (224 - 77) * amount / 100);
             let green = Math.round(163 + (80 - 163) * amount / 100);
             let blue = Math.round(255 + (20 - 255) * amount / 100);
 
-            document.querySelector(".globe-color").style.backgroundColor = "rgb(" + red + ", " + green + ", " + blue + ")";
-            document.querySelector(".globe-clouds").style.opacity = amount / 100;
-            document.querySelector(".slider-temp").textContent = temp + "°F";
+            document.querySelector(".globe-color").style.backgroundColor = "rgb(" + red + ", " + green + ", " + blue + ")";   // changes the globe's colour
+            document.querySelector(".globe-clouds").style.opacity = amount / 100;   // fades the clouds in (0 = invisible, 1 = solid)
+            document.querySelector(".slider-temp").textContent = temp + "°F";        // shows the new temperature
         }
 
     </script>
